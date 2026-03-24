@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Human 🐾</title>
+  <style>
+    :root {
+      --bg1: #fff0f6;
+      --bg2: #fde2ff;
+      --card: rgba(255,255,255,0.78);
+      --text: #5b3b4a;
+      --muted: #8d6b79;
+      --accent: #ff74a6;
+      --accent-dark: #ff4f91;
+      --yes: #ff6fa9;
+      --no: #b7b0ff;
+      --shadow: 0 18px 45px rgba(255, 111, 169, 0.18);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.85), transparent 20%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.6), transparent 18%),
+        radial-gradient(circle at 10% 90%, rgba(255,255,255,0.55), transparent 18%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "🐾 🐾 🐾";
+      position: fixed;
+      font-size: 1.4rem;
+      opacity: 0.12;
+      pointer-events: none;
+      letter-spacing: 10px;
+      animation: floatPaws 14s linear infinite;
+      white-space: nowrap;
+    }
+
+    body::before {
+      top: 12%;
+      left: -20%;
+    }
+
+    body::after {
+      bottom: 14%;
+      right: -15%;
+      animation-duration: 18s;
+      animation-direction: reverse;
+    }
+
+    @keyframes floatPaws {
+      from { transform: translateX(0); }
+      to { transform: translateX(60vw); }
+    }
+
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .card {
+      width: min(780px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 40%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.9);
+      color: var(--accent-dark);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(255,111,169,0.08);
+    }
+
+    .progress-shell {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff93c2, #ff6fa9);
+      transition: width 0.35s ease;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .sub {
+      margin: 0 auto 18px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 58ch;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .cat-gif {
+      width: min(230px, 55vw);
+      display: block;
+      margin: 6px auto 14px;
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(255,111,169,0.18);
+      border: 5px solid rgba(255,255,255,0.75);
+    }
+
+    .question-box {
+      position: relative;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 28px rgba(107, 67, 87, 0.08);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .question-number {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(255, 116, 166, 0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .question-text {
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      line-height: 1.35;
+      margin: 0;
+      max-width: 26ch;
+    }
+
+    .answer-hint {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 70px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 14px 24px;
+      border-radius: 999px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    }
+
+    button:hover { transform: translateY(-2px) scale(1.02); }
+    button:active { transform: translateY(1px) scale(0.98); }
+
+    .yes-btn {
+      background: linear-gradient(135deg, var(--yes), var(--accent-dark));
+      color: white;
+      min-width: 130px;
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #c8c1ff, #a59cff);
+      color: white;
+      min-width: 110px;
+      transform-origin: center center;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.1rem;
+      opacity: 0;
+      animation: pop 0.8s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      0% { transform: translateY(0) scale(0.4); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-26px) scale(1.25); opacity: 0; }
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .end-screen {
+      text-align: center;
+      padding: 18px 8px 10px;
+    }
+
+    .end-screen h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .end-screen p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 54ch;
+      margin: 0 auto 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .sound-wrap {
+      margin-top: 22px;
+    }
+
+    .sound-help {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(91, 59, 74, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: min(520px, 100%);
+      background: linear-gradient(180deg, #fffafd, #fff1f7);
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 22px 60px rgba(50, 22, 36, 0.25);
+      text-align: center;
+      position: relative;
+      animation: modalIn 0.28s ease;
+    }
+
+    @keyframes modalIn {
+      from { transform: translateY(16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal h3 {
+      font-size: 2rem;
+      margin: 6px 0 10px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .modal img {
+      width: min(260px, 72vw);
+      border-radius: 20px;
+      border: 5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 14px 30px rgba(255,111,169,0.18);
+      margin: 8px auto 14px;
+      display: block;
+    }
+
+    .close-btn {
+      background: linear-gradient(135deg, #ff8cba, #ff5a98);
+      color: white;
+      padding-inline: 22px;
+    }
+
+    .corner-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.65;
+    }
+
+    .heart-1 { top: 16px; left: 18px; }
+    .heart-2 { top: 16px; right: 18px; }
+    .heart-3 { bottom: 16px; left: 20px; }
+    .heart-4 { bottom: 16px; right: 20px; }
+
+    @media (max-width: 640px) {
+      .card { padding: 18px; }
+      .question-box { padding: 22px 16px; min-height: 260px; }
+      .buttons { gap: 10px; }
+      button { padding: 13px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <div class="badge">🐱 Purr-fect Little Love Quiz</div>
+        <div class="progress-shell">
+          <div class="progress-text" id="progressText">Question 1 of 12</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <img
+        class="cat-gif"
+        src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTNmaWl5a3p2YTFmcWt5a2JqbzJxdmljc2d0Y3oyYzhtb2Y5cjVwNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vPzbDN4rBxuvtpSpzF/giphy.gif"
+        alt="Cute cat gif"
+      />
+
+      <h1>Important Questions for the Cutest Girl Ever 💗</h1>
+      <p class="sub">
+        A tiny cat themed page filled with romantic, flirty, and adorable questions.
+        Every yes makes my heart go <em>meow meow meow</em>.
+      </p>
+
+      <section id="quizSection" class="question-box">
+        <div class="question-number" id="questionNumber">Question 1</div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="answer-hint">Choose carefully… one answer is clearly more adorable. 🐾</div>
+        <div class="buttons" id="buttonArea">
+          <button class="yes-btn" id="yesBtn">Yes 💘</button>
+          <button class="no-btn" id="noBtn">No 🙈</button>
+        </div>
+      </section>
+
+      <section id="endScreen" class="end-screen hidden">
+        <h2>You passed the cutest test ever 🐾💕</h2>
+        <p>
+          Every answer made this page softer, sweeter, and even more in love with you.
+          Thanks for playing along, pretty girl. You are officially certified as my favorite human.
+        </p>
+
+        <div class="pill-row">
+          <div class="pill">Cat Approved</div>
+          <div class="pill">100% Adorable</div>
+          <div class="pill">Heart = Stolen</div>
+          <div class="pill">Forever Cute</div>
+        </div>
+
+        <div class="sound-wrap">
+          <button class="yes-btn" id="catSoundBtn">Play Cat Sound 🐱🔊</button>
+          <div class="sound-help">
+            Sound path is set to <code>./sounds/cat.mp3</code>
+          </div>
+        </div>
+
+        <audio id="catAudio" preload="auto">
+          <source src="./sounds/cat.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </section>
+
+      <div class="footer-note">Made with fluff, blush tones, and suspiciously high cat energy ✨</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <span class="corner-heart heart-1">💗</span>
+      <span class="corner-heart heart-2">🐾</span>
+      <span class="corner-heart heart-3">✨</span>
+      <span class="corner-heart heart-4">😽</span>
+      <h3>YAYYY 💞</h3>
+      <p>
+        Knew it. The universe, the stars, and every tiny cat paw all agree — this was the right answer.
+      </p>
+      <img id="modalGif" src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" alt="Cute celebrating cat gif" />
+      <button class="close-btn" id="closeModalBtn">Awwww 🥹</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "hello you are you tazeen? 📱💗",
+      "Do I make your heart go shalalalalala? ✨",
+      "Would you accept forehead kisses on demand? 😚",
+      "Can I keep flirting with you like it's my full-time job? 😏",
+      "Do you secretly smile when you see abudii? 🫶",
+      "Would you let me steal tht aaahhh? 🐱",
+      "Should we have good dates and crazy hangout spots? 🌷",
+      "Can I call you cute even when you're trying to act serious? 😌",
+      "Would cuddling with me be top-tier therapy? 🫂",
+      "Do you agree that im the one? 📸",
+      "Should I continue loving you in the most dramatic, romantic way? 💘",
+      "Final question: will you say yes to being extra loved today? 🐾"
+    ];
+
+    const gifs = [
+      "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+      "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",
+      "https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif",
+      "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+      "https://media.giphy.com/media/10dU7AN7xsi1I4/giphy.gif",
+      "https://media.giphy.com/media/6VoDJzfRjJNbG/giphy.gif",
+      "https://media.giphy.com/media/12HZukMBlutpoQ/giphy.gif",
+      "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+      "https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+      "https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif",
+      "https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif",
+      "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExem11MXJpdXU5a3c3enJtZGo2cnc4aHg3bTRtOHA2NzV5czZzM2JtdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/A2We1QJSVFyGQyEcTH/giphy.gif"
+    ];
+
+    const questionText = document.getElementById("questionText");
+    const questionNumber = document.getElementById("questionNumber");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const quizSection = document.getElementById("quizSection");
+    const endScreen = document.getElementById("endScreen");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalGif = document.getElementById("modalGif");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const catSoundBtn = document.getElementById("catSoundBtn");
+    const catAudio = document.getElementById("catAudio");
+
+    let current = 0;
+    let noClicks = 0;
+    let yesScale = 1;
+
+    function renderQuestion() {
+      questionText.textContent = questions[current];
+      questionNumber.textContent = `Question ${current + 1}`;
+      progressText.textContent = `Question ${current + 1} of ${questions.length}`;
+      progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+      resetButtons();
+    }
+
+    function resetButtons() {
+      noClicks = 0;
+      yesScale = 1;
+      noBtn.style.transform = "scale(1)";
+      noBtn.style.opacity = "1";
+      noBtn.style.pointerEvents = "auto";
+      noBtn.textContent = "No 🙈";
+      yesBtn.style.transform = "scale(1)";
+    }
+
+    function spawnSparkle() {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.textContent = ["✨", "💗", "🐾", "💞", "😽"][Math.floor(Math.random() * 5)];
+      sparkle.style.left = `${Math.random() * 80 + 10}%`;
+      sparkle.style.top = `${Math.random() * 45 + 35}%`;
+      quizSection.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 760);
+    }
+
+    function makeNoTiny() {
+      noClicks++;
+      const scales = [0.86, 0.7, 0.54, 0.4, 0.28, 0.18];
+      const scale = scales[Math.min(noClicks - 1, scales.length - 1)];
+      noBtn.style.transform = `scale(${scale})`;
+      noBtn.style.opacity = `${Math.max(0.15, 1 - noClicks * 0.16)}`;
+
+      yesScale = Math.min(1.8, yesScale + 0.12);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const labels = [
+        "No 🙈",
+        "Really no? 🥺",
+        "Think again 😽",
+        "Tiny no 🐾",
+        "So smol now",
+        "Basically yes"
+      ];
+      noBtn.textContent = labels[Math.min(noClicks, labels.length - 1)];
+
+      for (let i = 0; i < 3; i++) spawnSparkle();
+
+      if (noClicks >= 5) {
+        noBtn.style.pointerEvents = "none";
+        noBtn.textContent = "no vanished…";
+      }
+    }
+
+    function nextQuestion() {
+      modalGif.src = gifs[current];
+      modalBackdrop.classList.add("show");
+      spawnSparkle();
+
+      if (current === questions.length - 1) {
+        quizSection.classList.add("hidden");
+        endScreen.classList.remove("hidden");
+        progressText.textContent = `Completed ${questions.length} of ${questions.length}`;
+        progressFill.style.width = "100%";
+        return;
+      }
+
+      current++;
+      renderQuestion();
+    }
+
+    yesBtn.addEventListener("click", nextQuestion);
+    noBtn.addEventListener("click", makeNoTiny);
+
+    closeModalBtn.addEventListener("click", () => {
+      modalBackdrop.classList.remove("show");
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        modalBackdrop.classList.remove("show");
+      }
+    });
+
+    catSoundBtn.addEventListener("click", async () => {
+      try {
+        catAudio.load();
+        catAudio.pause();
+        catAudio.currentTime = 0;
+        catAudio.volume = 1;
+        await catAudio.play();
+      } catch (error) {
+        console.error("Audio play failed:", error);
+        alert("Sound could not play. Make sure sounds/cat.mp3 exists and you are opening this through Live Server or a browser-served page.");
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
